@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кешбеки українських банків — повний каталог</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f8;
+      --text: #111827;
+      --muted: #5f6b7a;
+      --line: #dce4ee;
+      --accent: #0f766e;
+      --accent-2: #2563eb;
+      --accent-soft: #d9f6f1;
+      --warn: #b45309;
+      --shadow: 0 16px 40px rgba(15, 23, 42, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(180deg, #eaf2fb 0, var(--bg) 360px),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-content: center;
+      gap: 28px;
+      padding: 42px 0 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 10px;
+      border: 1px solid rgba(15, 118, 110, .22);
+      background: rgba(217, 246, 241, .7);
+      color: #115e59;
+      border-radius: 999px;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 12px 0 14px;
+      font-size: clamp(2.55rem, 6vw, 5.6rem);
+      line-height: .94;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.24rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 10px 26px rgba(15, 118, 110, .24);
+    }
+
+    .btn-ghost {
+      border-color: var(--line);
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(220, 228, 238, .88);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .mini-bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-row {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      font-size: .92rem;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .78);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(190px, .7fr) minmax(170px, .55fr);
+      gap: 10px;
+      padding: 12px;
+      margin: 0 0 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, .07);
+      backdrop-filter: blur(10px);
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field span {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      min-width: 0;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin: 28px 0 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .section-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .card {
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--surface);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .04);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .bank {
+      min-width: 0;
+    }
+
+    .bank h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .bank p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .rate {
+      display: grid;
+      justify-items: end;
+      flex: 0 0 auto;
+    }
+
+    .rate strong {
+      color: var(--accent);
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .rate span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #273449;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .chip.good {
+      border-color: rgba(15, 118, 110, .2);
+      background: var(--accent-soft);
+      color: #115e59;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .04);
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: .94rem;
+    }
+
+    th {
+      position: sticky;
+      top: 96px;
+      z-index: 2;
+      color: #354154;
+      background: #f8fafc;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .category-name {
+      font-weight: 800;
+    }
+
+    .note {
+      margin: 18px 0 42px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .empty {
+      display: none;
+      margin: 18px 0 34px;
+      padding: 22px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      padding: 26px 0 36px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        min-height: auto;
+        padding-top: 28px;
+      }
+
+      .hero-grid,
+      .toolbar,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        position: static;
+      }
+
+      th {
+        top: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .hero-actions,
+      .section-head,
+      .card-top {
+        display: grid;
+      }
+
+      .rate {
+        justify-items: start;
+      }
+
+      .mini-row {
+        grid-template-columns: 86px 1fr auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Оновлено з Google Sheet @svidloff</span>
+          <h1>Кешбеки українських банків</h1>
+          <p class="lead">Повний каталог категорій: власні, кредитні та дебетові кошти, місячні ліміти, Нацкешбек і найкращі ставки по кожному банку.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Дивитися каталог</a>
+            <a class="btn btn-ghost" href="#categories">Порівняти категорії</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Найвищі кешбеки">
+          <div class="panel-title">
+            <span>Топ ставок у таблиці</span>
+            <span id="snapshotDate"></span>
+          </div>
+          <div class="mini-bars" id="topBars"></div>
+        </aside>
+      </div>
+
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="toolbar" id="catalog">
+      <label class="field">
+        <span>Пошук</span>
+        <input id="searchInput" type="search" placeholder="Банк або категорія" />
+      </label>
+      <label class="field">
+        <span>Категорія</span>
+        <select id="categorySelect"></select>
+      </label>
+      <label class="field">
+        <span>Кошти</span>
+        <select id="typeSelect">
+          <option value="all">Усі типи</option>
+        </select>
+      </label>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Банки та програми</h2>
+          <p id="resultCount"></p>
+        </div>
+      </div>
+      <div class="cards" id="bankCards"></div>
+      <div class="empty" id="emptyState">Нічого не знайшлося. Спробуй іншу категорію або запит.</div>
+    </section>
+
+    <section id="categories">
+      <div class="section-head">
+        <div>
+          <h2>Найкращі категорії</h2>
+          <p>Для кожної категорії показано найвищу ставку та банки, де вона трапляється.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Категорія</th>
+              <th>Макс.</th>
+              <th>Банки</th>
+              <th>Кількість пропозицій</th>
+            </tr>
+          </thead>
+          <tbody id="categoryRows"></tbody>
+        </table>
+      </div>
+      <p class="note">Позначки з таблиці: к/к — кредитні кошти, в/к — власні кошти, Д/К — дебетова картка, Н/К — участь у Національному кешбеку, max — місячний ліміт кешбеку. Значення зі зірочкою перенесені як є.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Дані імпортовано з відкритої таблиці. Умови кешбеку змінюються, тому перед оформленням картки перевіряй деталі в застосунку або на сайті банку.
+  </footer>
+
+  <script>
+    const RAW_CSV = `@svidloff,,💸 На все,🥖 Продукти,💊 Аптеки,🏥 Здоров'я,💄 Магазини косметики,💅 Салони краси,🛁 Комуналка,"📞 Моб.
+телефон",🐶 Тварини,🚕 Таксі,🚌 Транспорт,⛽️ АЗС,🚘 Автосервіс,🏨 Готелі,✈️ Мандри,Duty Free,☕️ Кафе та рест,🍫 Солодощі,🍔 Фастфуд,👕 Одяг,👠 Взуття,👶 Дитячі тов.,⚒️ Ремонт,"📱 Ігри, додатки",🏓 Спорт,🎳 Розваги,"🍿 Кіно, театри",🌷 Квіти,"🌳Сад 
+і город",📚 Книги,🛒 Маркетплейси,Доступні ціни,🔌Техніка,💍 Прикраси,🧼 Хімчистки ,Н/К,💸,max,@svidloff
+monobank,в/к,,1,2,2,2,2,,,10,,,"1,5","1,5",,,,2,1,2,"2,25","2,25",,,,,,,5,,,,,,,,TRUE,в/к,500,monobank
+,к/к,,"0,75","0,75","0,75","0,75","0,75",,,"0,75",,,"0,75","0,75",,,,"0,75","0,75","0,75","0,75","0,75",,,,,,,"0,75",,,,,,,,,к/к,,
+àбанк,в/к,1*,"0,7",,,2,2,,,2,,,3,3,,,,,"0,7",3,,,,,,,,10,5,,5,,,,,,TRUE,в/к,500,àбанк
+,к/к,,"0,7",,,1,1,,,1,,,1,1,,,,,"0,7",3,,,,,,,,1,1,,1,,,,,,,к/к,,
+Глобус,в/к,,1,1,,1,1,,,1,,20,,,,1,,1,1,1,,,,,1,,,,,,,,,,,,TRUE,в/к,600,Глобус
+,к/к,,"1,75",2,,3,3,,,5,,20,,,,2,,"2,25","1,75","2,25",,,,,3,,,,,,,,,,,,,к/к,,
+ПУМБ,Д/К,,,,,,,"0,75",,,,20,,,,,,,,,,,,,,,1,1,,,,,2,,,,TRUE,Д/к,500,ПУМБ
+,К/К,,,,,,,"1,5",,,,20,,,,,,,,,,,,,,,2,2,,,,,3,,,,,К/к,,
+Sense Bank,в/к,"0,5 / 1*",,,1,,,,,2,,2,,,,,,"0,5",2,"0,5",1,,,,3,,3,,,,,,1,,,5,TRUE,в/к,500,Sense Bank
+,к/к,,,,"2,5",,,,,"2,5",,"2,5",,,,,,1,"2,5",1,"1,5",,,,3,,3,,,,,,2,,,6,,к/к,,
+izibank,в/к,"0,5","0,75",,,3,,,,5,3,3,,,,,,3,"0,75",,,,,,,5,,,,,,,,,,,FALSE,в/к,600,izibank
+,к/к,,"1,5",,,3,,,,5,3,3,,,,,,3,"0,75",,,,,,,5,,,,,,,,,,,,к/к,,
+Акордбанк,💬,,,,,,,,,20,,,2,,,,,3,,3,,,3,,,,,10,,,,,,,,,TRUE,,500,Акордбанк
+ПриватБанк,💬,,,,,,,,,4,,,,,,,,,,,,,,3,15,,,,,,5,,,,,,TRUE,,💬,ПриватБанк
+ТАС,в/к,"0,649","0,649","0,649",,"1,299",,"0,649","1,299",,,,"0,649",,,,,,,,,,,,,"1,299",,"1,299","1,299",,,,,,,,FALSE,в/к,500,ТАС
+,к/к,,"1,299","3,896",,"1,299",,"1,299","1,299",,,,"1,299",,,,,,,,,,,,,"1,299",,"1,299","1,299",,,,,,,,,к/к,,
+Райф,в/к,,"0,75",2,,,,,,,,,,,,,,2,"0,75",2,2,2,,,,,,10,,,,,3,,,,TRUE,в/к,500,Райф
+,к/к,,1,3,,,,,,,,,,,,,,4,1,4,3,3,,,,,,20,,,,,5,,,,,к/к,,
+Кредит Дніпро,в/к,,,"0,5","0,5","0,5","0,5",,,,"0,5",,"0,5","0,5",,,,"0,5",,"0,5",,,,"0,5",,"0,5","0,5",,,,,,,"0,5",,,TRUE,в/к,500,Кредит Дніпро
+,к/к,,,2,2,5,5,,,,10,,2,2,,,,1,,1,,,,"2,5",,10,10,,,,,,,5,,,,к/к,,
+БІЗБАНК,в/к,,1,1,,,,,,,,,1,1,,,,,,,,,,,,,,,,,,,,,,,FALSE,в/к,500,БІЗБАНК
+,к/к,,2,2,,,,,,,,,2,2,,,,,,,,,,,,,,,,,,,,,,,,к/к,,
+РАДАБАНК,💬,,,,,,,,,,,,,,,,,,,,3,3,,3,,5,5,,,,15,1,,,,,TRUE,,500,РАДАБАНК
+VST bank,💬,,1,2,2,2,2,,,,5,,,,,,,,,,,,,,3,3,3,,7,,10,,,,,,TRUE,,500,VST bank
+Alliance,💬,1,1,1,1,1,1,3,1,1,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,,1,1,1,1,1,1,FALSE,,∞,Alliance
+Unex Bank,💬,"1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5","1,5",,"1,5","1,5","1,5","1,5","1,5","1,5",FALSE,,3000,Unex Bank
+🔗 MCC-коди,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"к/к, в/к – кредитні та власні кошти",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"К/К, Д/К – кредитна та дебетова картка",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Н/К – бере участь у «Нац. кешбек»,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+max – ліміт кешбеку (міс),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,`;
+
+    const els = {
+      stats: document.getElementById('stats'),
+      topBars: document.getElementById('topBars'),
+      search: document.getElementById('searchInput'),
+      category: document.getElementById('categorySelect'),
+      type: document.getElementById('typeSelect'),
+      cards: document.getElementById('bankCards'),
+      rows: document.getElementById('categoryRows'),
+      count: document.getElementById('resultCount'),
+      empty: document.getElementById('emptyState'),
+      snapshot: document.getElementById('snapshotDate')
+    };
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let quoted = false;
+
+      for (let i = 0; i < text.length; i += 1) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && quoted && next === '"') {
+          cell += '"';
+          i += 1;
+        } else if (char === '"') {
+          quoted = !quoted;
+        } else if (char === ',' && !quoted) {
+          row.push(cell);
+          cell = '';
+        } else if ((char === '\n' || char === '\r') && !quoted) {
+          if (char === '\r' && next === '\n') i += 1;
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += char;
+        }
+      }
+
+      row.push(cell);
+      rows.push(row);
+      return rows;
+    }
+
+    function clean(text) {
+      return String(text || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function rateNumber(value) {
+      const match = clean(value).replace(',', '.').match(/\d+(?:\.\d+)?/);
+      return match ? Number(match[0]) : 0;
+    }
+
+    function rateLabel(value) {
+      const trimmed = clean(value);
+      return trimmed ? `${trimmed}%` : '';
+    }
+
+    function typeLabel(value) {
+      const normalized = clean(value).toLowerCase();
+      const labels = {
+        'в/к': 'власні кошти',
+        'к/к': 'кредитні кошти',
+        'д/к': 'дебетова картка',
+        '💬': 'за умовами банку'
+      };
+      return labels[normalized] || clean(value) || 'тип не вказано';
+    }
+
+    function formatMoney(value) {
+      const trimmed = clean(value);
+      if (!trimmed) return 'не вказано';
+      if (trimmed === '∞') return 'без ліміту';
+      return `${trimmed} ₴/міс`;
+    }
+
+    function buildData() {
+      const rows = parseCSV(RAW_CSV);
+      const headers = rows[0];
+      const categories = headers.slice(2, 37).map((name, index) => ({
+        key: `cat-${index}`,
+        name: clean(name),
+        index: index + 2
+      }));
+      const offers = [];
+      let bank = '';
+
+      for (const row of rows.slice(1)) {
+        const first = clean(row[0]);
+        if (first === '🔗 MCC-коди') break;
+        if (first) bank = first;
+        if (!bank || !clean(row[1])) continue;
+
+        const type = clean(row[1]);
+        const categoryRates = categories
+          .map(category => ({
+            ...category,
+            value: clean(row[category.index]),
+            number: rateNumber(row[category.index])
+          }))
+          .filter(category => category.value);
+
+        if (!categoryRates.length) continue;
+
+        const maxRate = categoryRates.reduce((max, item) => Math.max(max, item.number), 0);
+        offers.push({
+          bank,
+          type,
+          typeFull: typeLabel(type),
+          nationalCashback: clean(row[37]) === 'TRUE',
+          limit: clean(row[39]),
+          displayBank: clean(row[40]) || bank,
+          categories: categoryRates,
+          maxRate
+        });
+      }
+
+      return { categories, offers };
+    }
+
+    const data = buildData();
+
+    function uniqueBanks() {
+      return [...new Set(data.offers.map(offer => offer.bank))];
+    }
+
+    function categorySummary() {
+      return data.categories.map(category => {
+        const offers = data.offers
+          .map(offer => {
+            const match = offer.categories.find(item => item.key === category.key);
+            return match ? { ...match, bank: offer.bank, type: offer.type, typeFull: offer.typeFull } : null;
+          })
+          .filter(Boolean);
+        const max = offers.reduce((value, offer) => Math.max(value, offer.number), 0);
+        const leaders = offers
+          .filter(offer => offer.number === max)
+          .map(offer => `${offer.bank} (${offer.type})`);
+        return { ...category, offers, max, leaders };
+      }).filter(category => category.offers.length);
+    }
+
+    function renderStats() {
+      const summaries = categorySummary();
+      const highest = Math.max(...data.offers.map(offer => offer.maxRate));
+      const values = [
+        [uniqueBanks().length, 'банків у каталозі'],
+        [data.offers.length, 'програм і типів карток'],
+        [summaries.length, 'категорій кешбеку'],
+        [`${String(highest).replace('.', ',')}%`, 'найвища ставка']
+      ];
+      els.stats.innerHTML = values.map(([value, label]) => `
+        <div class="stat">
+          <strong>${value}</strong>
+          <span>${label}</span>
+        </div>
+      `).join('');
+
+      const top = data.offers
+        .flatMap(offer => offer.categories.map(category => ({ ...category, bank: offer.bank, type: offer.type })))
+        .sort((a, b) => b.number - a.number)
+        .slice(0, 6);
+      const topValue = top[0]?.number || 1;
+      els.topBars.innerHTML = top.map(item => `
+        <div class="mini-row">
+          <strong>${item.bank}</strong>
+          <div class="bar"><span style="--w:${Math.max(6, (item.number / topValue) * 100)}%"></span></div>
+          <span>${rateLabel(item.value)}</span>
+        </div>
+      `).join('');
+      els.snapshot.textContent = `${uniqueBanks().length} банків`;
+    }
+
+    function setupFilters() {
+      els.category.innerHTML = [
+        '<option value="all">Усі категорії</option>',
+        ...data.categories.map(category => `<option value="${category.key}">${category.name}</option>`)
+      ].join('');
+
+      const types = [...new Set(data.offers.map(offer => offer.type))];
+      els.type.innerHTML += types
+        .map(type => `<option value="${type}">${typeLabel(type)}</option>`)
+        .join('');
+    }
+
+    function offerMatches(offer) {
+      const query = clean(els.search.value).toLowerCase();
+      const category = els.category.value;
+      const type = els.type.value;
+      const searchable = [
+        offer.bank,
+        offer.typeFull,
+        ...offer.categories.map(item => item.name)
+      ].join(' ').toLowerCase();
+
+      return (!query || searchable.includes(query))
+        && (category === 'all' || offer.categories.some(item => item.key === category))
+        && (type === 'all' || offer.type === type);
+    }
+
+    function renderCards() {
+      const filtered = data.offers.filter(offerMatches).sort((a, b) => b.maxRate - a.maxRate || a.bank.localeCompare(b.bank, 'uk'));
+      els.count.textContent = `Показано ${filtered.length} з ${data.offers.length} рядків таблиці.`;
+      els.empty.style.display = filtered.length ? 'none' : 'block';
+      els.cards.innerHTML = filtered.map(offer => {
+        const selectedCategory = els.category.value;
+        const categories = selectedCategory === 'all'
+          ? [...offer.categories].sort((a, b) => b.number - a.number).slice(0, 8)
+          : offer.categories.filter(item => item.key === selectedCategory);
+        const maxCategory = offer.categories.reduce((best, item) => item.number > best.number ? item : best, offer.categories[0]);
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="bank">
+                <h3>${offer.bank}</h3>
+                <p>${offer.typeFull} · ліміт: ${formatMoney(offer.limit)}</p>
+              </div>
+              <div class="rate">
+                <strong>${rateLabel(maxCategory.value)}</strong>
+                <span>${maxCategory.name}</span>
+              </div>
+            </div>
+            <div class="chips">
+              ${offer.nationalCashback ? '<span class="chip good">Н/К</span>' : ''}
+              <span class="chip">${offer.type}</span>
+              ${categories.map(item => `<span class="chip">${item.name}: ${rateLabel(item.value)}</span>`).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryRows() {
+      const rows = categorySummary().sort((a, b) => b.max - a.max || b.offers.length - a.offers.length);
+      els.rows.innerHTML = rows.map(category => `
+        <tr>
+          <td class="category-name">${category.name}</td>
+          <td>${String(category.max).replace('.', ',')}%</td>
+          <td>${category.leaders.join(', ')}</td>
+          <td>${category.offers.length}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderCards();
+    }
+
+    renderStats();
+    setupFilters();
+    renderCards();
+    renderCategoryRows();
+
+    els.search.addEventListener('input', renderAll);
+    els.category.addEventListener('change', renderAll);
+    els.type.addEventListener('change', renderAll);
+  </script>
+</body>
+</html>
